@@ -7,5 +7,14 @@ jobs:
     steps:
       - name: Show non-sensitive setting
         env:
-          LABEL: ${{ vars.RELEASE_LABEL }}
-        run: echo "Release label is $LABEL"
+          LABEL: ${{ vars.RELEASE_LABLE }}
+        run: |
+          if [ -z "$LABLE" ]; then
+            echo "ERROR: RELEASE_LABLE is empty or unavailable"
+            exit 1
+          fi
+          echo "Repository variable is available."
+      - name: Show non-sensitive setting 
+        env:
+          LABEL: ${{ vars.RELEASE_LABLE }}        
+        run: echo "Release label is $LABLE"
